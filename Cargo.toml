@@ -1,0 +1,55 @@
+
+[package]
+authors     = ["michaelbguo <michaelbguo@tencent.com>"]
+description = "High-performance document chunking library with code symbol extraction, text chunking, and Markdown parsing"
+edition     = "2024"
+license     = "MIT"
+name        = "node_chunker"
+version     = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow      = "1"
+napi        = { version = "3.0", features = ["async"] }
+napi-derive = "3.0"
+napi-sys    = "3.0"
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+tokio       = { version = "1.50", features = ["full", "rt-multi-thread"] }
+
+# parallel processing
+crossbeam   = "0.8"
+parking_lot = "0.12"
+rayon       = "1.10"
+
+# file system
+glob    = "0.3"
+ignore  = "0.4"
+jwalk   = "0.8"
+walkdir = "2.5"
+
+# markdown
+markdown = "1.0.0"
+
+# oxc for js/ts/jsx/tsx
+oxc_allocator   = "0.118.0"
+oxc_ast         = "0.118.0"
+oxc_diagnostics = "0.118.0"
+oxc_parser      = "0.118.0"
+oxc_span        = "0.118.0"
+
+# tree-sitter core
+tree-sitter        = "0.23"
+tree-sitter-c      = "0.23"
+tree-sitter-cpp    = "0.23"
+tree-sitter-css    = "0.23"
+tree-sitter-go     = "0.23"
+tree-sitter-html   = "0.23"
+tree-sitter-java   = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-rust   = "0.23"
+
+[build-dependencies]
+napi-build = "2"
